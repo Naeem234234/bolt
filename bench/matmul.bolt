@@ -1,0 +1,19 @@
+fn main() {
+    let n = 600;
+    let a = new float[n * n];
+    let b = new float[n * n];
+    let c = new float[n * n];
+    for i in 0..n * n {
+        a[i] = float(i % 7);
+        b[i] = float(i % 11);
+    }
+    for i in 0..n {
+        for k in 0..n {
+            let x = a[i * n + k];
+            for j in 0..n { c[i * n + j] += x * b[k * n + j]; }
+        }
+    }
+    let trace = 0.0;
+    for i in 0..n { trace += c[i * n + i]; }
+    print(trace);
+}

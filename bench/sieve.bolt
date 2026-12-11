@@ -1,0 +1,17 @@
+fn main() {
+    let n = 10000000;
+    let comp = new bool[n];
+    let count = 0;
+    for rep in 0..5 {
+        count = 0;
+        for i in 0..n { comp[i] = false; }
+        for i in 2..n {
+            if !comp[i] {
+                count += 1;
+                let j = i * i;
+                while j < n { comp[j] = true; j += i; }
+            }
+        }
+    }
+    print(count);
+}

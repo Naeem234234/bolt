@@ -1,0 +1,26 @@
+fn swap(a: int, b: int, n: int) -> int {
+    if n == 0 { return a * 1000 + b; }
+    return swap(b, a, n - 1);
+}
+fn many(a: float, b: float, c: float, d: float, e: float, g: float) -> float {
+    if a > 100.0 { return many(g, e, d, c, b, a); }
+    return a - b + c - d + e - g;
+}
+fn cmp(x: float, y: float) {
+    print(x < y); print(x <= y); print(x > y); print(x >= y); print(x == y); print(x != y);
+    if x < y { print(1); } else { print(0); }
+    if !(x >= y) { print(1); } else { print(0); }
+    if x == y { print(1); } else { print(0); }
+    if x != y { print(1); } else { print(0); }
+}
+fn main() {
+    print(swap(1, 2, 5));
+    print(many(1.0, 2.0, 3.0, 4.0, 5.0, 6.0));
+    print(many(101.0, 2.0, 3.0, 4.0, 5.0, 6.0));
+    let zero = 0.0;
+    cmp(zero / zero, 1.0);
+    let a = new int[3];
+    a[2] = -7 / 2;
+    print(a[2]);
+    print(a[3]);
+}

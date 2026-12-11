@@ -1,0 +1,28 @@
+// A tour of Bolt
+fn fib(n: int) -> int {
+    if n < 2 { return n; }
+    return fib(n - 1) + fib(n - 2);
+}
+
+fn dot(a: [float], b: [float]) -> float {
+    let sum = 0.0;
+    for i in 0..len(a) { sum += a[i] * b[i]; }
+    return sum;
+}
+
+fn main() {
+    print(fib(30));
+    let a = new float[8];
+    let b = new float[8];
+    for i in 0..8 {
+        a[i] = float(i);
+        b[i] = 1.0 / float(i + 1);
+    }
+    print(dot(a, b));
+    print(sqrt(2.0));
+
+    let n = 0;
+    while n < 100 && n != 42 { n += 1; }
+    print(n);
+    print(n % 8 == 2);
+}

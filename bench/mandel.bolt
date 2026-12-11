@@ -1,0 +1,21 @@
+fn iterate(cx: float, cy: float) -> int {
+    let x = 0.0;
+    let y = 0.0;
+    let i = 0;
+    while i < 1000 && x * x + y * y <= 4.0 {
+        let t = x * x - y * y + cx;
+        y = 2.0 * x * y + cy;
+        x = t;
+        i += 1;
+    }
+    return i;
+}
+fn main() {
+    let total = 0;
+    for py in 0..600 {
+        for px in 0..800 {
+            total += iterate(float(px) / 320.0 - 2.0, float(py) / 300.0 - 1.0);
+        }
+    }
+    print(total);
+}
